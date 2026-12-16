@@ -103,10 +103,10 @@ class Module(vtypes.VeriloggenNode):
         return self.Wire(name, width, dims, signed, value)
 
     def Reg(self, name, width=None, dims=None, signed=False, value=None,
-            initval=None):
+            initval=None, raw_dims=None):
 
         t = vtypes.Reg(width, dims, signed, value,
-                       initval, name=name, module=self)
+                       initval, name=name, module=self, raw_dims=raw_dims)
         self.check_existing_identifier(name, vtypes.Output)
         self.variable[name] = t
         self.items.append(t)
