@@ -1699,9 +1699,23 @@ class Slice(_SpecialOperator):
         return module.Assign(self.write(value))
 
     def _type_check_var(self, var):
+        if isinstance(var, Pointer):
+            # A chain of pointers may select a packed word in an unpacked
+            # array. Only allow a part-select after every array dimension
+            # has been indexed, not on an incomplete array or a bit-select.
+            root = var
+            depth = 0
+            while isinstance(root, Pointer):
+                depth += 1
+                root = root.var
+            if (isinstance(root, _Variable) and root.dims is not None
+                    and len(root.dims) == depth):
+                return
+
         if not isinstance(var, (_Variable, Scope)):
             raise TypeError(
-                'var of Slice must be Variable, not %s' % str(type(var)))
+                'var of Slice must be Variable or array element, not %s' %
+                str(type(var)))
 
     def _add_assign(self, s):
         if self.assign_value is not None:
