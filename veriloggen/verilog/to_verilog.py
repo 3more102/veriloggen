@@ -12,6 +12,18 @@ import pyverilog.vparser.ast as vast
 from pyverilog.ast_code_generator.codegen import ASTCodeGenerator
 
 
+class VeriloggenASTCodeGenerator(ASTCodeGenerator):
+
+    def visit_TaskCall(self, node):
+        # Pyverilog's generic visitor concatenates the task name and arguments
+        # without delimiters. A task enable is a statement, not an expression.
+        name = self.visit(node.name)
+        args = [self.visit(arg) for arg in node.args]
+        if not args:
+            return name + ';'
+        return name + '(' + ', '.join(args) + ');'
+
+
 # -------------------------------------------------------------------------
 def write_verilog(node, filename=None, for_verilator=False):
     visitor = VerilogModuleVisitor(for_verilator)
@@ -22,7 +34,7 @@ def write_verilog(node, filename=None, for_verilator=False):
     description = vast.Description(module_ast_list)
     source = vast.Source(filename, description)
 
-    codegen = ASTCodeGenerator()
+    codegen = VeriloggenASTCodeGenerator()
     main = codegen.visit(source)
 
     stub = [mod.get_code()
