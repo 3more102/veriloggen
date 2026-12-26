@@ -84,8 +84,8 @@ module Divider #
             in_b_positive <= 0;
           end else if(update) begin
             stage_valid   <= enable;
-            in_a_positive <= is_positive(in_a);
-            in_b_positive <= is_positive(in_b);
+            in_a_positive <= !A_SIGNED || is_positive(in_a);
+            in_b_positive <= !B_SIGNED || is_positive(in_b);
           end
         end
       end else begin
