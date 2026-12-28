@@ -503,6 +503,11 @@ class VerilogReadVisitor(object):
         right = self.visit(node.right)
         return vtypes.Sll(left, right)
 
+    def visit_Sla(self, node):
+        # Arithmetic and logical left shifts both fill vacated bits with
+        # zeros and preserve the left operand's signedness.
+        return self.visit_Sll(node)
+
     def visit_Srl(self, node):
         left = self.visit(node.left)
         right = self.visit(node.right)
