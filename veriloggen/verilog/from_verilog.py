@@ -954,6 +954,10 @@ def to_width(raw_width):
     if isinstance(lsb, vtypes.Int):
         lsb = lsb.value
 
+    if isinstance(msb, int) and isinstance(lsb, int):
+        # Packed and unpacked literal bounds may use either direction.
+        return abs(msb - lsb) + 1
+
     if isinstance(lsb, int):
         if lsb == 0:
             return msb + 1
