@@ -106,16 +106,9 @@ def str_to_value(s):
 
 def str_to_width(s):
     targ = s.replace('_', '')
-    match = re.search(r'(.+)\'h.+', targ)
-    if match is not None:
-        return int(match.group(1), 10)
-    match = re.search(r'(.+)\'d.+', targ)
-    if match is not None:
-        return int(match.group(1), 10)
-    match = re.search(r'(.+)\'o.+', targ)
-    if match is not None:
-        return int(match.group(1), 10)
-    match = re.search(r'(.+)\'b.+', targ)
+    # A signed based literal carries the same explicit size prefix as an
+    # unsigned literal; the optional 's' belongs between apostrophe and base.
+    match = re.search(r"(.+)'s?[hdob].+", targ)
     if match is not None:
         return int(match.group(1), 10)
     return None
