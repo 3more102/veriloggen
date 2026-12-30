@@ -826,8 +826,10 @@ class VerilogAlwaysVisitor(VerilogCommonVisitor):
     def visit_Subst(self, node):
         left = self.visit(node.left)
         right = self.visit(node.right)
-        ldelay = self.visit(node.ldelay) if node.ldelay else None
-        rdelay = self.visit(node.rdelay) if node.rdelay else None
+        ldelay = (vast.DelayStatement(self.visit(node.ldelay))
+                  if node.ldelay is not None else None)
+        rdelay = (vast.DelayStatement(self.visit(node.rdelay))
+                  if node.rdelay is not None else None)
         lvalue = vast.Lvalue(left)
         rvalue = vast.Rvalue(right)
         if node.blk:
