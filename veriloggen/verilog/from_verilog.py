@@ -718,7 +718,7 @@ class VerilogReadVisitor(object):
         return initial
 
     def visit_EventStatement(self, node):
-        sensitivity = self.visit(node.sens_list)
+        sensitivity = self.visit(node.senslist)
         event = vtypes.Event(*sensitivity)
         return event
 

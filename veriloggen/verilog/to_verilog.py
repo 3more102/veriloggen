@@ -498,7 +498,7 @@ class VerilogCommonVisitor(object):
     def visit_Event(self, node):
         sensitivity = vast.SensList(
             tuple([self.visit(n) if isinstance(n, vtypes.Sensitive) else
-                   vast.Sens(self.visit(n)) for n in node.sensitivity]))
+                   vast.Sens(self.visit(n), 'level') for n in node.sensitivity]))
         return vast.EventStatement(sensitivity)
 
     def visit_Delay(self, node):
