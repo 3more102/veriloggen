@@ -1040,7 +1040,7 @@ class Module(vtypes.VeriloggenNode):
             self.io_variable[obj.name] = obj
             return
 
-        if isinstance(obj, (vtypes.Reg, vtypes.Wire)):
+        if isinstance(obj, (vtypes.Reg, vtypes.Wire, vtypes.Tri)):
             self.variable[obj.name] = obj
             return
 

@@ -189,6 +189,9 @@ class VerilogCommonVisitor(object):
         name = node.name
         return vast.Identifier(name)
 
+    def visit_Tri(self, node):
+        return vast.Identifier(node.name)
+
     def visit_Integer(self, node):
         name = node.name
         return vast.Identifier(name)
@@ -673,6 +676,10 @@ class VerilogModuleVisitor(VerilogCommonVisitor):
         dims = self.make_dims(node)
         signed = node.signed
         return vast.Wire(name, width, signed, dims)
+
+    def visit_Tri(self, node):
+        return vast.Tri(node.name, self.make_width(node), node.signed,
+                        self.make_dims(node))
 
     def visit_Integer(self, node):
         name = node.name
